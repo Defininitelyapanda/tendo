@@ -17,7 +17,7 @@ const {
 } = require('./validation');
 
 const app = express();
-const clientRoot = path.join(__dirname, '..');
+const clientRoot = process.env.TENDO_CLIENT_ROOT || path.join(__dirname, '..');
 
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');

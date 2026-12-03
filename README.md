@@ -69,10 +69,10 @@ The app also includes a staged database backup script and environment-based DB s
 
 ## Desktop installer
 
-The Windows installer packages the live workspace in an Electron shell. It should connect to the backend and use the production business data flow rather than demo records.
+The Windows installer includes the workspace API and starts it locally; it does not depend on a separately installed Node.js runtime or a hosted API. Business data and the generated authentication key are stored in the current Windows user's TENDO application-data directory. This standalone desktop database is local to that computer and is not synchronized to Android or other computers.
 
-Build the installer from `desktop` with `npm run dist`. The generated installer is unsigned and Windows may show an unknown-publisher warning.
+Build the installer from `desktop` with `npm run dist` (or from the repository root with `npm run desktop:build`). The generated installer is unsigned and Windows may show an unknown-publisher warning.
 
 ## Android APK
 
-Open `android-app` in Android Studio or build it with `gradle assembleDebug` after configuring the Android SDK. The APK should be configured to use the same production workspace flow and live backend configuration rather than sample data.
+The existing Android APKs are prototypes, not distribution releases. Android devices cannot reach a desktop's `localhost`; a hosted HTTPS API and an owner-controlled Android release-signing key are required before a working Android release can be built. Do not distribute the existing prototype or debug APKs as final products.

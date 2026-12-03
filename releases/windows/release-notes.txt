@@ -1,10 +1,10 @@
-TENDO Windows 1.0.0
-Release date: 2026-11-10
+TENDO Windows 1.0.1
+Release date: 2026-12-03
 Architecture: Windows x64
 Runtime: Electron 45.2.3
 
-This Windows installer packages the live TENDO workspace and should use the production backend configuration and persisted business data rather than fictional sample records.
+This standalone installer includes the TENDO workspace interface and local API. It does not require a separate Node.js installation or a hosted API. The API listens only on the local computer. Business data and the generated authentication key are stored in the signed-in Windows user's application-data directory.
 
-The installer creates Start Menu and desktop shortcuts and supports uninstall. The installer is not code-signed; Windows may display an unknown-publisher warning.
+The installer creates Start Menu and desktop shortcuts and supports uninstall. Uninstall preserves application data. The installer and application are unsigned; Windows may display an unknown-publisher warning.
 
-Install, launch, shortcut creation, and uninstall were tested on this Windows x64 build host.
+Verification: installer built successfully, packaged application launched, and the packaged API health endpoint reported production classification with writes enabled.
